@@ -75,15 +75,17 @@ $schema: Dialog
         说:
         - 先来学习单值的筛选。
         - 我们来看一个例子（直接运行即可）。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 筛选出 continent='欧洲'，检索 name,continent，并根据 name 排序
           SELECT name, continent 
           FROM country 
           WHERE continent='欧洲'
           ORDER BY name DESC;
-        代码文件名: 取欧洲国家
-        案例: 筛选单个值
+        默认选中表名: country 
 
       
     - 发言:
@@ -106,11 +108,13 @@ $schema: Dialog
               提示2：使用 **北美** 而不是 **北美洲**。
               
               参考：SELECT id,name,region FROM country WHERE continent='北美';
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id,name,region，仅返回大陆是北美洲的行
-        代码文件名: 练习1
-        案例: 筛选单个值
+        默认选中表名: country 
     - 发言:
         谁: 吴枫  
         说: 
@@ -129,11 +133,13 @@ $schema: Dialog
               提示3：使用 **DESC** 关键字
               
               参考：SELECT id,name,population,continent FROM country WHERE continent='北美' ORDER BY population DESC;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id,name,population,continent，仅返回北美大陆的行，并按 population 降序
-        代码文件名: 练习2
-        案例: 筛选单个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -159,14 +165,16 @@ $schema: Dialog
         - |
           🌰🌰 **例子1**：检索所有非亚洲国家和所在大陆。
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索所有非亚洲国家和所在大陆
           SELECT name, continent
           FROM country
           WHERE continent!='亚洲';
-        代码文件名: 符号-例子1
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -174,14 +182,16 @@ $schema: Dialog
         - |
           🌰🌰 **例子2**：检索人口少于2424200的所有国家及其人口。
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索人口少于2424200的所有国家及其人口
           SELECT name, population
           FROM country
           WHERE population < 2424200;
-        代码文件名: 符号-例子2
-        案例: 筛选多个值
+        默认选中表名: country 
 
 
     - 发言:
@@ -206,11 +216,13 @@ $schema: Dialog
               提示2：population<= 2424200。
 
               参考：SELECT name,population FROM country WHERE population <= 2424200;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,population，仅返回 人口为2424200或更少的所有行
-        代码文件名: 符号-练习1
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -228,11 +240,13 @@ $schema: Dialog
               提示2：region='南欧'。
 
               参考：SELECT name,population,region,capital FROM country WHERE region='南欧';
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,population,region,capital，仅返回 region 为南欧的行
-        代码文件名: 符号-练习2
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -250,11 +264,13 @@ $schema: Dialog
               提示2：population>=300000。
 
               参考：SELECT name,population,region,capital FROM country WHERE population>=300000;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,population,region,capital，仅返回人口大于或等于300000的国家的行
-        代码文件名: 符号-练习3
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -271,14 +287,16 @@ $schema: Dialog
         说: 
         - |
           🌰🌰 **例子1**：检索人口介于 100000 到 3000000（包含边界）的国家及其人口。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 人口介于 100000 到 3000000（包含边界）的国家及其人口
           SELECT name, population
           FROM country
           WHERE population BETWEEN 100000 AND 3000000;
-        代码文件名: BETWEEN-例子
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -303,11 +321,13 @@ $schema: Dialog
               提示2：使用 **BETWEEN AND** 语句。
 
               参考：SELECT name,population,surfacearea FROM country WHERE surfacearea BETWEEN 100000 AND 500000;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,population,surfacearea，仅返回面积在100000到500000之间的行
-        代码文件名: BETWEEN-练习1
-        案例: 筛选多个值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -326,11 +346,13 @@ $schema: Dialog
               提示3：使用 **BETWEEN AND** 语句。
 
               参考：SELECT name,capital,population FROM country WHERE population BETWEEN 6000000 AND 80000000 ORDER BY capital;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,capital,population，仅返回人口在6000000到80000000之间的所有记录，然后按首都从A到Z对结果进行排序
-        代码文件名: BETWEEN-练习2
-        案例: 筛选多个值
+        默认选中表名: country 
 
 
 
@@ -347,14 +369,16 @@ $schema: Dialog
         - |
           🌰🌰 **例子2**：检索东亚和西欧地区的国家及所在地区。
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索东亚和西欧地区的国家及所在地区
           SELECT name, region
           FROM country
           WHERE region in('东亚','西欧');
-        代码文件名: IN-例子2
-        案例: 筛选多个值
+        默认选中表名: country 
 
 
     - 发言:
@@ -381,11 +405,13 @@ $schema: Dialog
               提示3：使用 **IN** 语句。
 
               参考：SELECT name,capital,continent FROM country WHERE continent IN('亚洲','大洋洲') ORDER BY name;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,capital,population，仅返回亚洲（记录值为**亚洲**）和大洋洲（记录值为**大洋洲**）大陆的所有行，然后按国家名称从A到Z对结果进行排序
-        代码文件名: IN-练习1
-        案例: 筛选多个值
+        默认选中表名: country 
 
 
     - 发言:
@@ -405,11 +431,13 @@ $schema: Dialog
               提示3：使用 **IN** 语句。
 
               参考：SELECT name,population,region FROM country WHERE region IN('东欧','西欧');
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,population,region，仅返回东欧（记录值为**东欧**）和西欧（记录值为**西欧**）这两个地区的所有行
-        代码文件名: IN-练习2
-        案例: 筛选多个值
+        默认选中表名: country 
 
 
     - 发言:
@@ -429,14 +457,16 @@ $schema: Dialog
           而需要通过 **IS** 来判断。
         - 来看个例子吧。（直接运行即可）
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 region 为空的国家
           SELECT name
           FROM country
           WHERE region IS NULL;
-        代码文件名: 例子
-        案例: 筛选没有值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -460,11 +490,13 @@ $schema: Dialog
               提示2：使用 **BETWEEN AND** 语句。
 
               参考：SELECT name,capital FROM country WHERE capital IS NULL;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,capital，仅返回首都为空的行
-        代码文件名: 练习1
-        案例: 筛选没有值
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -488,11 +520,13 @@ $schema: Dialog
               提示2：使用 **IS NULL** 子句；
 
               参考：SELECT name,capital FROM country WHERE population IS NULL;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,capital，仅返回人口（ **population** ）为空的行
-        代码文件名: 练习2
-        案例: 筛选没有值
+        默认选中表名: country 
     - 发言:
         谁: 吴枫  
         说: 
@@ -511,28 +545,32 @@ $schema: Dialog
         - 让我们分别来看一个例子。（直接运行即可）
 
         - 🌰🌰 **例子1**：检索 **name, population, region**，并返回人口不超过 1000000 且大陆在欧洲的行数据。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name, population, region，并返回人口不超过 1000000 且大陆在欧洲的行数据
           SELECT name, population, region
           FROM country
           WHERE population <= 1000000 AND continent='欧洲';
-        代码文件名: AND 例子
-        案例: 并列筛选
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
         说: 
         - |
           🌰🌰 **例子2**：检索 **name, population, continent**, region，并返回大陆在欧洲或亚洲的行数据。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name, population, continent, region，并返回大陆在欧洲或亚洲的行数据
           SELECT name, population, continent, region
           FROM country
           WHERE continent='亚洲' OR continent='欧洲';          
-        代码文件名: OR 例子
-        案例: 并列筛选
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -554,11 +592,13 @@ $schema: Dialog
               提示2：使用 **AND** 子句；
 
               参考：SELECT name FROM country WHERE continent='亚洲' AND population > 1000000;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索大陆在亚洲，且人口大于 1000000人的国家名称
-        代码文件名: 练习1
-        案例: 并列筛选
+        默认选中表名: country 
 
 
     - 发言:
@@ -579,11 +619,13 @@ $schema: Dialog
               提示3：使用 **ORDER BY** 子句；
 
               参考：SELECT name,region,capital,population FROM country WHERE continent='Europe' AND population > 100000 ORDER BY region,capital;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,region,capital,population，仅返回大陆在亚洲，且人口大于 1000000人的行数据，并对结果按地区和首都进行升序排序
-        代码文件名: 练习2
-        案例: 并列筛选
+        默认选中表名: country 
         
 
     - 发言:
@@ -601,11 +643,13 @@ $schema: Dialog
               提示2：使用 **OR** 关键字。
 
               参考：SELECT name FROM country WHERE continent='亚洲' OR continent='北美洲';
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 大陆在亚洲或北美洲的国家名称
-        代码文件名: 练习3
-        案例: 并列筛选
+        默认选中表名: country 
         
 
     - 发言:
@@ -624,11 +668,13 @@ $schema: Dialog
               提示3：使用 **ORDER BY** 子句；
 
               参考：SELECT name FROM country WHERE region='中美洲' OR region='北美';
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 地区在中美洲或北美的国家名称
-        代码文件名: 练习4
-        案例: 并列筛选
+        默认选中表名: country 
         
     - 发言:
         谁: 吴枫  
@@ -647,14 +693,16 @@ $schema: Dialog
         - 但并不是总是知道我要什么，有时候，我们只知道自己不要什么，这时，就可以通过 **NOT** 进行反向筛选。
         - 可能有点绕，来看个例子就明白了。（直接运行即可）
         
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 大陆与不是欧洲的任何国家和首都
           SELECT name, capital
           FROM country
           WHERE NOT continent='欧洲';
-        代码文件名: 例子
-        案例: 反向筛选
+        默认选中表名: country 
     - 发言:
         谁: 吴枫  
         说:
@@ -673,11 +721,13 @@ $schema: Dialog
               提示2：使用 **NOT** 关键字.
 
               参考：SELECT name,capital FROM country WHERE NOT continent='南美洲';
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 非南美大陆的国家名称和首都
-        代码文件名: 练习1
-        案例: 反向筛选
+        默认选中表名: country 
 
 
     - 发言:
@@ -697,11 +747,13 @@ $schema: Dialog
               提示3：使用 **ORDER BY** 子句；
 
               参考：SELECT name,capital,continent FROM country WHERE NOT continent='欧洲' ORDER BY capital;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 非欧洲大陆的国家名称及其首都和所在的大陆
-        代码文件名: 练习2
-        案例: 反向筛选
+        默认选中表名: country 
 
 
     - 撒花: 
