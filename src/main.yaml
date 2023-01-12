@@ -98,16 +98,15 @@ $schema: Dialog
         - |
           ✏️✏️ **练习1** 
           **要求：**从 **country** 表中检索序号（ **id** ）、国家名称（ **name** ）和地区（ **region** ），
-                  仅返回大陆是北美洲（表中记录是**北美**）的行。
+                  仅返回大陆是北美洲（表中记录是**北美洲**）的行。
           
           遇到问题点这里👉👉**Tips**
         名词解释:
           - 名词: Tips
             解释: |
               提示1：使用 **WHERE** 子句；
-              提示2：使用 **北美** 而不是 **北美洲**。
               
-              参考：SELECT id,name,region FROM country WHERE continent='北美';
+              参考：SELECT id,name,region FROM country WHERE continent='北美洲';
     - SQL沙盒:
         类型: sqlite
         数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
@@ -121,7 +120,7 @@ $schema: Dialog
         - |
           ✏️✏️ **练习2** 
           **要求：**从 **country** 表中检索序号（ **id** ）、国家名称（ **name** ）、人口（ **population** ）和大陆（ **continent** ），
-                  仅返回大陆是北美洲（表中记录是**北美**）的行，并按人口降序显示结果。
+                  仅返回大陆是北美洲（表中记录是**北美洲**）的行，并按人口降序显示结果。
           
           遇到问题点这里👉👉**Tips**
         # **Tips：**使用 **ORDER BY** 语句
@@ -132,7 +131,7 @@ $schema: Dialog
               提示2：使用 **ORDER BY** 子句
               提示3：使用 **DESC** 关键字
               
-              参考：SELECT id,name,population,continent FROM country WHERE continent='北美' ORDER BY population DESC;
+              参考：SELECT id,name,population,continent FROM country WHERE continent='北美洲' ORDER BY population DESC;
     - SQL沙盒:
         类型: sqlite
         数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
@@ -618,7 +617,7 @@ $schema: Dialog
               提示2：使用 **AND** 子句；
               提示3：使用 **ORDER BY** 子句；
 
-              参考：SELECT name,region,capital,population FROM country WHERE continent='Europe' AND population > 100000 ORDER BY region,capital;
+              参考：SELECT name,region,capital,population FROM country WHERE continent='欧洲' AND population > 100000 ORDER BY region,capital;
     - SQL沙盒:
         类型: sqlite
         数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
